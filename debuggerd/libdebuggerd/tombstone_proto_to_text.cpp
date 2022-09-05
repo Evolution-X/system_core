@@ -479,7 +479,7 @@ static std::string print_main_thread(SymbolizeCallbackType symbolize, const Tomb
 // Section 3: Public Getters (Section Printers).
 std::string get_header(const Tombstone& tombstone) {
   std::string header = "";
-  header += std::format("LineageOS Version: '{}'\n", tombstone.lineage_version());
+  header += std::format("Evolution X Version: '{}'\n", tombstone.lineage_version());
   header += std::format("Build fingerprint: '{}'\n", tombstone.build_fingerprint());
   if (!tombstone.kernel_release().empty()) {
     header += std::format("Kernel Release: '{}'\n", tombstone.kernel_release());
