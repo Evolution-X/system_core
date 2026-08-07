@@ -139,7 +139,10 @@ int FlashSparseData(PartitionHandle* handle, std::vector<char>& downloaded_data)
         LOG(ERROR) << "Unable to open sparse data for flashing";
         return -EINVAL;
     }
-    return sparse_file_callback(file, false, false, WriteCallback, reinterpret_cast<void*>(handle));
+    int result = sparse_file_callback(file, false, false, WriteCallback,
+                                      reinterpret_cast<void*>(handle));
+    sparse_file_destroy(file);
+    return result;
 }
 
 int FlashBlockDevice(PartitionHandle* handle, std::vector<char>& downloaded_data) {
