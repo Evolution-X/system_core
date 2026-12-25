@@ -1129,12 +1129,11 @@ on post-fs-data
     # Update dm-verity state and set partition.*.verified properties.
     verity_update_state
 
-on early-init && property:persist.sys.evox.spoof.migrated=
-    setprop persist.sys.evox.spoof.migrated 0
-
-on post-fs-data && property:persist.sys.evox.spoof.migrated=0
+# Not on post-fs-data: its conditions are checked before the persistent properties are loaded,
+# which would run this on every boot.
+on property:ro.persistent_properties.ready=true && property:persist.sys.evox.spoof.cleaned=
     exec - root root -- /system/bin/rm -rf /data/adb/tricky_store /data/adb/playintegrityfix /data/adb/gameprops /data/adb/.custom_rom_hide_allowlist
-    setprop persist.sys.evox.spoof.migrated 1
+    setprop persist.sys.evox.spoof.cleaned 1
 
 on property:vold.checkpoint_committed=1
     trigger post-fs-data-checkpointed
